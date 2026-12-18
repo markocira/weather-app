@@ -1,9 +1,13 @@
 :root {
-  --primary-color: tomato;
-  --bg-footer: rgb(113, 44, 32);
-  --bg-light: #f4f4f4;
-  --text-dark: #333;
-  --text-light: #fff;
+  --primary-light: #2563eb;
+  --primary-dark: #38bdf8;
+  --bg-light: #d9eafd;
+  --bg-dark: #0f172a;
+  --text-light: #f8fafc;
+  --text-dark: #0f172a;
+  --cards: #1e293b;
+  --error: #dc2626;
+  --loading: #38bdf8;
   --font-main:
     system-ui, -apple-system, BlinkMacSystemFont,
     'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
@@ -38,18 +42,28 @@ section {
 
 /* HEADER */
 
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.1rem 1rem 0 1rem;
+}
+
+header .logo {
+  color: var(--primary-light);
+  font-size: clamp(2rem, 4vw, 2.3rem);
+}
+
 /* MAIN */
 
 main {
   width: 90%;
   margin: auto;
   overflow: hidden;
-  min-height: 100vh;
   padding-top: 3rem;
 }
 
 /* FOOTER */
-
 
 /*_____MEDIA QUERIES_____*/
 
@@ -61,8 +75,7 @@ main {
   /* HEADER */
 
   /* MAIN */
-  main{
+  main {
     width: 80%;
   }
-
 }
