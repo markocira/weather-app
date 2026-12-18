@@ -2,14 +2,30 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
     <title>Weather App</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" type="module"></script>
 </head>
 <body>
-    <header></header>
-    <main></main>
+    <header>
+        <h1 class="logo">My Weather 🌦️</h1>
+    </header>
+    <main>
+        <section>
+            <form id="weather-form">
+                <label for="city-input">City</label>
+                <input type="text" id="city-input" name="city" placeholder="Enter city ..." autocomplete="off" required>
+                <button type="submit" id="search-btn">Search</button>
+            </form>
+        </section>
+
+        <section>
+            <div id="weather-display" aria-live="polite"></div>
+            <div id="loading-message" class="hide" aria-live="polite">Loading...</div>
+            <div id="error-message" class="hide" role="alert"></div>
+        </section>
+    </main>
     <footer></footer>
 </body>
 </html>
