@@ -1,5 +1,3 @@
-// Variables
+import { getWeather } from './api.js';
 
-// Functions
-
-// Event Listeners
+console.log(await getWeather('Kampala'));
