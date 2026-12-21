@@ -1,24 +1,42 @@
 import { API_KEY } from './config.js';
 
+// Helper function
+
+const createWeatherQueryString = (city) => {
+  const searchParams = new URLSearchParams();
+
+  searchParams.append('q', city.trim());
+  searchParams.append('units', 'metric');
+  searchParams.append('appid', API_KEY);
+
+  return searchParams.toString();
+};
+
+// Public API that returns a JSON Object
 export const getWeather = async (city) => {
   try {
-    const response = await fetch(
-      `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${API_KEY}`
-    );
+    const weatherQueryString =
+      createWeatherQueryString(city);
 
-    const weather = await response.json();
+    const response = await fetch(
+      `https://api.openweathermap.org/data/2.5/weather?${weatherQueryString}`
+    );
 
     if (!response.ok) {
       throw new Error('City not found');
+      // TODO: there is a known gap here but I'm deferring it. But it isn't fixed!
     }
+
+    const weather = await response.json();
 
     return weather;
   } catch (error) {
     if (error.name === 'TypeError') {
-      throw new Error('No internet connection');
+      throw new Error(
+        'Could not reach weather service. Check your network and try again.'
+      );
     } else {
       throw error;
     }
-  } finally {
   }
 };
