@@ -1,6 +1,6 @@
 import { API_KEY } from './config.js';
 
-// Helper function
+// Helper function:
 
 const createWeatherQueryString = (city) => {
   const searchParams = new URLSearchParams();
@@ -12,7 +12,7 @@ const createWeatherQueryString = (city) => {
   return searchParams.toString();
 };
 
-// Public API that returns a JSON Object
+// Public API that returns the parsed weather object:
 export const getWeather = async (city) => {
   try {
     const weatherQueryString =
@@ -24,7 +24,7 @@ export const getWeather = async (city) => {
 
     if (!response.ok) {
       throw new Error('City not found');
-      // TODO: there is a known gap here but I'm deferring it. But it isn't fixed!
+      // TODO(phase 8): map 401/429/500 errors ro distinct messages.
     }
 
     const weather = await response.json();
