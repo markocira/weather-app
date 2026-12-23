@@ -63,7 +63,22 @@ main {
   padding-top: 3rem;
 }
 
-/* FOOTER */
+/* WEATHER FORM */
+
+#weather-form {
+  display: flex;
+  justify-content: center;
+}
+
+/* WEATHER DISPLAY */
+
+#weather-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
 
 /* TOGGLE CLASSES */
 
