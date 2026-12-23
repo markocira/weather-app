@@ -72,7 +72,8 @@ main {
 
 /* MAIN-DISPLAY */
 
-.main-display > div {
+.main-display > div,
+.main-display > p {
   text-align: center;
 }
 
