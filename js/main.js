@@ -23,7 +23,8 @@ weatherForm.addEventListener('submit', async (e) => {
 
   try {
     if (cityInput.value.trim() === '') {
-      // Invalid response: do nothing.
+      showState(errorState);
+      errorState.textContent = 'Please enter a City name';
     } else {
       clearCanvas(weatherDisplay);
 
