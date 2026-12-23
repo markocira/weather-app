@@ -1,28 +1,51 @@
 import { getWeather } from './api.js';
+
 import {
+  weatherDisplay,
+  loadingState,
+  errorState,
+  clearCanvas,
+  showState,
+  hideState,
   renderWeather,
-  weatherForm,
-  cityInput,
-  clearWeatherDisplay,
-  loadingMessage,
-  errorMessage,
 } from './ui.js';
 
-try {
-  weatherForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
+// Global variables
 
+const weatherForm = document.querySelector('#weather-form');
+
+const cityInput = weatherForm.querySelector('#city-input');
+
+// Submit Event Listener (The Orchestrator)
+
+weatherForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  try {
     if (cityInput.value.trim() === '') {
+      // Invalid response: do nothing.
     } else {
-      clearWeatherDisplay();
+      clearCanvas(weatherDisplay);
+
+      hideState(errorState);
+
+      showState(loadingState);
 
       const cityName = await cityInput.value.trim();
 
       const weatherData = await getWeather(cityName);
 
       renderWeather(weatherData);
+
+      hideState(loadingState);
     }
-  });
-} catch (error) {
-  console.log(error.message);
-}
+  } catch (error) {
+    hideState(loadingState);
+
+    showState(errorState);
+
+    errorState.textContent = error.message;
+  } finally {
+    hideState(loadingState);
+  }
+});

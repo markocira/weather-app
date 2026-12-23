@@ -80,6 +80,13 @@ main {
   text-align: center;
 }
 
+/* LOADING & ERROR STATES */
+
+#loading-state,
+#error-state {
+  text-align: center;
+}
+
 /* TOGGLE CLASSES */
 
 .hide {
