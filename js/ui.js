@@ -4,25 +4,36 @@ export const weatherDisplay = document.querySelector(
   '#weather-display'
 );
 
-export const loadingState = document.querySelector(
+const loadingState = document.querySelector(
   '#loading-state'
 );
 
-export const errorState =
-  document.querySelector('#error-state');
+const errorState = document.querySelector('#error-state');
 
 // Helper Functions
 
-export const clearCanvas = (canvas) => {
-  canvas.replaceChildren();
+export const clearWeatherDisplay = () => {
+  weatherDisplay.replaceChildren();
 };
 
-export const showState = (state) => {
-  state.classList.remove('hide');
+export const showLoadingState = () => {
+  loadingState.classList.remove('hide');
 };
 
-export const hideState = (state) => {
-  state.classList.add('hide');
+export const hideLoadingState = () => {
+  loadingState.classList.add('hide');
+};
+
+export const showErrorState = () => {
+  errorState.classList.remove('hide');
+};
+
+export const hideErrorState = () => {
+  errorState.classList.add('hide');
+};
+
+export const addErrorMessage = (message) => {
+  errorState.textContent = message;
 };
 
 const createElement = (elName) => {
@@ -33,7 +44,7 @@ const createElement = (elName) => {
 // DOM Rendering Function (The Painter)
 
 export const renderWeather = (data) => {
-  clearCanvas(weatherDisplay);
+  clearWeatherDisplay();
 
   const weatherCard = createElement('div');
   const cityName = createElement('h1');

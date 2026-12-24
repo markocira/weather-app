@@ -1,13 +1,13 @@
 import { getWeather } from './api.js';
 
 import {
-  weatherDisplay,
-  loadingState,
-  errorState,
-  clearCanvas,
-  showState,
-  hideState,
   renderWeather,
+  clearWeatherDisplay,
+  hideLoadingState,
+  showErrorState,
+  hideErrorState,
+  showLoadingState,
+  addErrorMessage,
 } from './ui.js';
 
 // Global variables
@@ -23,16 +23,19 @@ weatherForm.addEventListener('submit', async (e) => {
 
   try {
     if (cityInput.value.trim() === '') {
-      clearCanvas(weatherDisplay);
-      hideState(loadingState);
-      showState(errorState);
-      errorState.textContent = 'Please enter a City name';
+      clearWeatherDisplay();
+
+      hideLoadingState();
+
+      showErrorState();
+
+      addErrorMessage('Please enter a City name');
     } else {
-      clearCanvas(weatherDisplay);
+      clearWeatherDisplay();
 
-      hideState(errorState);
+      hideErrorState();
 
-      showState(loadingState);
+      showLoadingState();
 
       const cityName = cityInput.value.trim();
 
@@ -40,15 +43,17 @@ weatherForm.addEventListener('submit', async (e) => {
 
       renderWeather(weatherData);
 
-      hideState(loadingState);
+      hideLoadingState();
     }
   } catch (error) {
-    hideState(loadingState);
+    clearWeatherDisplay();
 
-    showState(errorState);
+    hideLoadingState();
 
-    errorState.textContent = error.message;
+    showErrorState();
+
+    addErrorMessage(error.message);
   } finally {
-    hideState(loadingState);
+    hideLoadingState();
   }
 });
