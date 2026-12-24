@@ -23,6 +23,8 @@ weatherForm.addEventListener('submit', async (e) => {
 
   try {
     if (cityInput.value.trim() === '') {
+      clearCanvas(weatherDisplay);
+      hideState(loadingState);
       showState(errorState);
       errorState.textContent = 'Please enter a City name';
     } else {
@@ -32,7 +34,7 @@ weatherForm.addEventListener('submit', async (e) => {
 
       showState(loadingState);
 
-      const cityName = await cityInput.value.trim();
+      const cityName = cityInput.value.trim();
 
       const weatherData = await getWeather(cityName);
 
