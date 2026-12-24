@@ -37,19 +37,16 @@ export const renderWeather = (data) => {
 
   const weatherCard = createElement('div');
   const cityName = createElement('h1');
-  const tempH1 = createElement('h1');
-  const tempValue = createElement('strong');
+  const temperature = createElement('strong');
   const description = createElement('p');
 
   cityName.textContent = `${data.name}`;
-  tempValue.textContent = `${Math.round(data.main.temp)}°C`;
+  temperature.textContent = `${Math.round(data.main.temp)}°C`;
   description.textContent = `${data.weather[0].description}`;
 
   weatherDisplay.appendChild(weatherCard);
 
   weatherCard.appendChild(cityName);
-  weatherCard.appendChild(tempH1);
+  weatherCard.appendChild(temperature);
   weatherCard.appendChild(description);
-
-  tempH1.appendChild(tempValue);
 };
