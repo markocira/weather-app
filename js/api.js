@@ -24,7 +24,7 @@ export const getWeather = async (city) => {
 
     if (!response.ok) {
       throw new Error('City not found');
-      // TODO(phase 8): map 401/429/500 errors ro distinct messages.
+      // TODO(phase 8): map 401/429/500 errors to distinct messages.
     }
 
     const weather = await response.json();
