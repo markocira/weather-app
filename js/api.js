@@ -22,9 +22,22 @@ export const getWeather = async (city) => {
       `https://api.openweathermap.org/data/2.5/weather?${weatherQueryString}`
     );
 
-    if (!response.ok) {
-      throw new Error('City not found');
-      // TODO(phase 8): map 401/429/500 errors to distinct messages.
+    if (!response.ok && response.status === 404) {
+      throw new Error(
+        'City not found. Check the spelling and try again.'
+      );
+    } else if (!response.ok && response.status === 401) {
+      throw new Error(
+        'Weather service key is not active yet. Try again later.'
+      );
+    } else if (!response.ok && response.status === 429) {
+      throw new Error(
+        'Too many requests. Wait a moment and try again.'
+      );
+    } else if (!response.ok && response.status >= 500) {
+      throw new Error(
+        'Weather service is unavailable. Try again later.'
+      );
     }
 
     const weather = await response.json();
