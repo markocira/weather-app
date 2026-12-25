@@ -60,4 +60,9 @@ export const renderWeather = (data) => {
   weatherCard.appendChild(cityName);
   weatherCard.appendChild(temperature);
   weatherCard.appendChild(description);
+
+  weatherCard.classList.add('card');
+  cityName.classList.add('city-name');
+  temperature.classList.add('temperature');
+  description.classList.add('description');
 };

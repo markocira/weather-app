@@ -183,6 +183,41 @@ main {
   display: none;
 }
 
+/* Weather Card */
+
+.card,
+.city-name,
+.temperature {
+  margin-bottom: 1.2rem;
+}
+
+.card {
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--edges);
+  padding: 1.5rem;
+  width: 100%;
+  min-width: 185px;
+}
+
+.city-name {
+  letter-spacing: 1px;
+  color: #64748b;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.temperature {
+  display: block;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.description {
+  font-size: clamp(1.1rem, 4vw, 1.3rem);
+  color: #475569;
+}
+
 /*_____MEDIA QUERIES_____*/
 
 @media (min-width: 768px) {
@@ -215,5 +250,10 @@ main {
 
   #search-btn {
     width: 20%;
+  }
+
+  .card {
+    padding: 2.5rem;
+    max-width: 600px;
   }
 }
