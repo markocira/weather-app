@@ -12,7 +12,7 @@
     system-ui, -apple-system, BlinkMacSystemFont,
     'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
     'Open Sans', 'Helvetica Neue', sans-serif;
-  --edges: 5rem;
+  --edges: 4rem;
 }
 
 /*_____FOR MOBILE_____*/
@@ -37,7 +37,7 @@ body {
 }
 
 section {
-  margin-bottom: 4rem;
+  margin-bottom: 2.8rem;
 }
 
 h3 {
@@ -177,27 +177,28 @@ main {
   }
 }
 
-/* JS TOGGLE CLASSES */
-
-.hide {
-  display: none;
-}
-
 /* Weather Card */
 
 .card,
 .city-name,
+.icon-wrapper,
 .temperature {
   margin-bottom: 1.2rem;
 }
 
 .card {
   background-color: #fff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid inherit; /* #e2e8f0 */
   border-radius: var(--edges);
   padding: 1.5rem;
-  width: 100%;
+  width: 98%;
   min-width: 185px;
+  box-shadow: 1px 6px 8px #e2e8f0;
+  transition: 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 3px 7px var(--primary-light);
 }
 
 .city-name {
@@ -206,16 +207,59 @@ main {
   font-size: clamp(1.5rem, 4vw, 2rem);
 }
 
+.icon-wrapper {
+  display: block;
+}
+.icon-wrapper > svg {
+  max-width: 5rem;
+}
+
 .temperature {
   display: block;
   font-size: clamp(2.5rem, 8vw, 4rem);
   font-weight: 700;
-  color: #0f172a;
+  color: var(--primary-light); /* #0f172a */
+}
+.temperature-hot {
+  color: rgb(243, 206, 0);
 }
 
 .description {
   font-size: clamp(1.1rem, 4vw, 1.3rem);
   color: #475569;
+}
+
+/* JS TOGGLE CLASSES */
+
+.hide {
+  display: none;
+}
+
+/* Per-condition palette */
+
+.clear {
+  color: #f59e0b;
+}
+.clouds {
+  color: #94a3b8;
+}
+.rain {
+  color: #2563eb;
+}
+.thunderstorm {
+  color: #7c3aed;
+}
+.snow {
+  color: #93c5fd;
+}
+.smog {
+  color: #94a3b8;
+}
+.squall {
+  color: #64748b;
+}
+.fallback {
+  color: #64748b;
 }
 
 /*_____MEDIA QUERIES_____*/
