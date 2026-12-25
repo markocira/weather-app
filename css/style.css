@@ -6,7 +6,7 @@
   --text-light: #f8fafc;
   --text-dark: #0f172a;
   --cards: #1e293b;
-  --error: #dc2626;
+  --error: #991b1b;
   --loading: #38bdf8;
   --font-main:
     system-ui, -apple-system, BlinkMacSystemFont,
@@ -157,6 +157,11 @@ main {
 
 #error-state {
   color: var(--error);
+  background-color: #fef2f2;
+  border: 4px solid #dc2626;
+  border-radius: var(--edges);
+  padding: 0.75rem 1rem;
+  font-size: clamp(1rem, 4vw, 1.1rem);
 }
 
 /* Spinnner-svg */
@@ -274,6 +279,12 @@ main {
   /* MAIN */
   main {
     width: 80%;
+  }
+
+  #error-state {
+    max-width: 600px;
+    margin: auto;
+    margin-top: 50px;
   }
 
   #weather-form {
