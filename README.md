@@ -25,14 +25,52 @@
 - Loading state with CSS/SVG spinner.
 - Honest error states for 404, 401, 429, 5xx, and network failure.
 - Mobile-first responsive layout.
+- Remembers last searched city via localStorage and reloads weather on refresh.
 
 ## 🛠️ Tech stack
 
-- HTML
-- CSS
-- Vanilla JavaScript modules (`type="module"`)
-- OpenWeatherMap Current Weather API
-- Font Awesome Free inline SVGs
+- **HTML5**: Semantic form, labels and live-region containers.
+
+- **CSS3**: Mobile-first styling, CSS variables, Flexbox, `clamp()`, and media queries.
+
+- **Vanilla JavaScript (ES6+)**: Modules, `fetch`, `async/await`, `try/catch/finally`, `URLSearchParams`, and DOM rendering with `createElement` + `appendChild` + `textContent`.
+
+- **OpenWeatherMap API**: Keyed Current Weather endpoint.
+
+- **Font Awesome Free**: Local inline SVGs with license file included.
+
+## 🧠 Architecture & Best Practices
+
+- **Separation of Concerns**: `api.js` owns fetching and status mapping; `ui.js` owns DOM rendering; `main.js` orchestrates.
+
+- **Config Pattern**: `config.js` is gitignored; `config.example.js` is committed as the safe template.
+
+- **XSS-Safe Rendering**: API and user data use `textContent`; **only** hardcoded static SVG markup uses `innerHTML`.
+
+- **URL Encoding**: `URLSearchParams` is the single encoding owner for the query string.
+
+- **Status Handling**: `response.ok` is checked before `.json()`; non-OK statuses map to
+  honest messages.
+
+- **Error Boundary**: `main.js` catches rethrown errors from `api.js`; `api.js` never touches the DOM.
+
+## 🔐 API Key Safety
+
+- `js/config.js` is listed in .gitignore.
+
+- Never commit `js/config.js`.
+
+- `js/config.example.js` is the committed template.
+
+- The real API key is not included in this repository.
+
+## 🌿 Git Branch Context
+
+- **main** — deployed keyless Open-Meteo version.
+
+- **archive/openweathermap-keyed** — this keyed MVP archive.
+
+- **refactor/keyless-open-meteo** — working branch for the keyless refactor.
 
 ## Project structure:
 
@@ -52,13 +90,23 @@ weather-app/
 
 ## 📸 Screenshots
 
+### Desktop View
+
 ![Desktop weather card](screenshots/desktop.png)
 
+### Mobile View
+
 ![Mobile weather card](screenshots/mobile.png)
+
+### Error State
 
 ![Error state](screenshots/error-state.png)
 
 ## 🚀 Run this branch locally
+
+### Local Setup:
+
+This branch is not deployed to GitHub Pages because it imports a gitignored `js/config.js`.
 
 1. Clone the repository:
 
@@ -66,5 +114,21 @@ weather-app/
    git clone https://github.com/markocira/weather-app.git
    cd weather-app
    ```
+
+2. Switch to this branch:
+
+   ```bash
+   git checkout archive/openweathermap-keyed
+   ```
+
+3. Create your local config file:
+   ```bash
+   cp js/config.example.js js/config.js
+   ```
+4. Add your OpenWeatherMap API key to `js/config.js`.
+
+5. Serve the folder with Live Server or any local static server. Module scripts require a server; opening `index.html` directly will not work.
+
+6. Search for a city with the search bar.
 
 ---
