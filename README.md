@@ -34,6 +34,22 @@
 - OpenWeatherMap Current Weather API
 - Font Awesome Free inline SVGs
 
+## Project structure:
+
+```text
+weather-app/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   ├── main.js          ← entry point (imports everything)
+│   ├── api.js           ← fetch + try/catch logic
+│   ├── ui.js            ← DOM rendering, loading/error messages
+│   └── config.js        ← API key (in .gitignore)
+└── assets/
+    └── icons/
+```
+
 ## 📸 Screenshots
 
 ![Desktop weather card](screenshots/desktop.png)
