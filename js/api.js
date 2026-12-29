@@ -88,8 +88,6 @@ export const getWeather = async (city) => {
           weather.current_units.relative_humidity_2m,
       };
 
-      console.log(normalizedWeatherObject);
-
       return normalizedWeatherObject;
     }
   } catch (error) {
