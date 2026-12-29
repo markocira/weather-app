@@ -1,3 +1,5 @@
+import { describeWeatherCode } from './weather-codes.js';
+
 // Global variables
 
 export const weatherDisplay = document.querySelector(
@@ -85,43 +87,34 @@ export const renderWeather = (data) => {
   const temperature = createElement('strong');
   const description = createElement('p');
 
+  const condition = describeWeatherCode(data.weatherCode);
+
   cityName.textContent = `${data.name}`;
   temperature.textContent = `${Math.round(data.main.temp)}°C`;
-  description.textContent = `${data.weather[0].description}`;
+  description.textContent = `${condition.description}`;
 
-  if (data.weather[0].main === 'Clear') {
+  if (condition.iconId === 'sun') {
     addSunSVG(iconWrapper);
     iconWrapper.classList.add('clear');
-  } else if (data.weather[0].main === 'Clouds') {
+  } else if (condition.iconId === 'cloud') {
     addCloudSVG(iconWrapper);
     iconWrapper.classList.add('clouds');
-  } else if (
-    data.weather[0].main === 'Rain' ||
-    data.weather[0].main === 'Drizzle'
-  ) {
+  } else if (condition.iconId === 'cloud-rain') {
     addRainSVG(iconWrapper);
     iconWrapper.classList.add('rain');
-  } else if (data.weather[0].main === 'Thunderstorm') {
+  } else if (condition.iconId === 'cloud-bolt') {
     addBoltSVG(iconWrapper);
     iconWrapper.classList.add('thunderstorm');
-  } else if (data.weather[0].main === 'Snow') {
+  } else if (condition.iconId === 'snowflake') {
     addSnowFlakeSVG(iconWrapper);
     iconWrapper.classList.add('snow');
-  } else if (
-    data.weather[0].main === 'Mist' ||
-    data.weather[0].main === 'Fog' ||
-    data.weather[0].main === 'Haze' ||
-    data.weather[0].main === 'Smoke' ||
-    data.weather[0].main === 'Dust' ||
-    data.weather[0].main === 'Sand' ||
-    data.weather[0].main === 'Ash'
-  ) {
+  } else if (condition.iconId === 'smog') {
     addSmogSVG(iconWrapper);
     iconWrapper.classList.add('smog');
-  } else if (data.weather[0].main === 'Squall') {
+  } else if (condition.iconId === 'wind') {
     addWindSVG(iconWrapper);
     iconWrapper.classList.add('squall');
-  } else if (data.weather[0].main === 'Tornado') {
+  } else if (condition.iconId === 'tornado') {
     addTornadoSVG(iconWrapper);
     iconWrapper.classList.add('squall');
   } else {
