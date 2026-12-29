@@ -1,13 +1,26 @@
-import { API_KEY } from './config.js';
-
 // Helper function:
 
-const createWeatherQueryString = (city) => {
+const createGeocodingAPIQueryString = (city) => {
   const searchParams = new URLSearchParams();
 
-  searchParams.append('q', city.trim());
-  searchParams.append('units', 'metric');
-  searchParams.append('appid', API_KEY);
+  searchParams.append('name', city.trim());
+  searchParams.append('count', '1');
+  searchParams.append('language', 'en');
+
+  return searchParams.toString();
+};
+
+const createWeatherQueryString = (latitude, longitude) => {
+  const searchParams = new URLSearchParams();
+
+  searchParams.append('latitude', latitude);
+  searchParams.append('longitude', longitude);
+  searchParams.append(
+    'current',
+    'temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code'
+  );
+  searchParams.append('temperature_unit', 'celsius');
+  searchParams.append('timezone', 'auto');
 
   return searchParams.toString();
 };
@@ -15,34 +28,64 @@ const createWeatherQueryString = (city) => {
 // Public API that returns the parsed weather object:
 export const getWeather = async (city) => {
   try {
-    const weatherQueryString =
-      createWeatherQueryString(city);
+    const geocodingAPIQueryString =
+      createGeocodingAPIQueryString(city);
 
     const response = await fetch(
-      `https://api.openweathermap.org/data/2.5/weather?${weatherQueryString}`
+      `https://geocoding-api.open-meteo.com/v1/search?${geocodingAPIQueryString}`
     );
 
-    if (!response.ok && response.status === 404) {
+    const geocodingData = await response.json();
+
+    if (
+      !geocodingData.results ||
+      geocodingData.results.length === 0
+    ) {
       throw new Error(
-        'City not found. Check the spelling and try again.'
+        'City not found. Check the spelling and try again'
       );
-    } else if (!response.ok && response.status === 401) {
-      throw new Error(
-        'Weather service key is not active yet. Try again later.'
+    } else {
+      const weatherQueryString = createWeatherQueryString(
+        geocodingData.results[0].latitude,
+        geocodingData.results[0].longitude
       );
-    } else if (!response.ok && response.status === 429) {
-      throw new Error(
-        'Too many requests. Wait a moment and try again.'
+
+      const response = await fetch(
+        `https://api.open-meteo.com/v1/forecast?${weatherQueryString}`
       );
-    } else if (!response.ok && response.status >= 500) {
-      throw new Error(
-        'Weather service is unavailable. Try again later.'
-      );
+
+      if (!response.ok && response.status === 404) {
+        throw new Error(
+          'City not found. Check the spelling and try again.'
+        );
+      } else if (!response.ok && response.status === 401) {
+        throw new Error(
+          'Weather service key is not active yet. Try again later.'
+        );
+      } else if (!response.ok && response.status === 429) {
+        throw new Error(
+          'Too many requests. Wait a moment and try again.'
+        );
+      } else if (!response.ok && response.status >= 500) {
+        throw new Error(
+          'Weather service is unavailable. Try again later.'
+        );
+      }
+
+      const weather = await response.json();
+
+      const normalizedWeatherObject = {
+        cityName: `${geocodingData.results[0].name}`,
+        temperatureC: `${weather.current.temperature_2m}${weather.current_units.temperature_2m}`,
+        weatherCode: weather.current.weather_code,
+        windSpeed: `${weather.current.wind_speed_10m}${weather.current_units.wind_speed_10m}`,
+        humidity: `${weather.current.relative_humidity_2m}${weather.current_units.relative_humidity_2m}`,
+      };
+
+      console.log(normalizedWeatherObject);
+
+      return normalizedWeatherObject;
     }
-
-    const weather = await response.json();
-
-    return weather;
   } catch (error) {
     if (error.name === 'TypeError') {
       throw new Error(
