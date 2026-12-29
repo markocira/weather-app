@@ -197,7 +197,7 @@ main {
   border: 1px solid inherit; /* #e2e8f0 */
   border-radius: var(--edges);
   padding: 1.5rem;
-  width: 98%;
+  width: 96%;
   min-width: 185px;
   box-shadow: 1px 6px 8px #e2e8f0;
   transition: 0.3s ease;
