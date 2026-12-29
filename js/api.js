@@ -75,11 +75,17 @@ export const getWeather = async (city) => {
       const weather = await response.json();
 
       const normalizedWeatherObject = {
-        cityName: `${geocodingData.results[0].name}`,
-        temperatureC: `${weather.current.temperature_2m}${weather.current_units.temperature_2m}`,
+        cityName: geocodingData.results[0].name,
+        temperatureC: weather.current.temperature_2m,
         weatherCode: weather.current.weather_code,
-        windSpeed: `${weather.current.wind_speed_10m}${weather.current_units.wind_speed_10m}`,
-        humidity: `${weather.current.relative_humidity_2m}${weather.current_units.relative_humidity_2m}`,
+        windSpeed: weather.current.wind_speed_10m,
+        humidity: weather.current.relative_humidity_2m,
+
+        temperatureUnit:
+          weather.current_units.temperature_2m,
+        windSpeedUnit: weather.current_units.wind_speed_10m,
+        humidityUnit:
+          weather.current_units.relative_humidity_2m,
       };
 
       console.log(normalizedWeatherObject);
