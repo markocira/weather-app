@@ -82,15 +82,19 @@ export const renderWeather = (data) => {
   clearWeatherDisplay();
 
   const weatherCard = createElement('div');
-  const cityName = createElement('h1');
+  const city = createElement('h1');
   const iconWrapper = createElement('span');
   const temperature = createElement('strong');
   const description = createElement('p');
 
+  // `data` parameter returns: { cityName, temperatureC, weatherCode, windSpeed, humidity, temperatureUnit, windSpeedUnit, humidityUnit }
+
   const condition = describeWeatherCode(data.weatherCode);
 
-  cityName.textContent = `${data.name}`;
-  temperature.textContent = `${Math.round(data.main.temp)}°C`;
+  // `condition` returns: { description, iconId }
+
+  city.textContent = `${data.cityName}`;
+  temperature.textContent = `${Math.round(data.temperatureC)}${data.temperatureUnit}`;
   description.textContent = `${condition.description}`;
 
   if (condition.iconId === 'sun') {
@@ -124,18 +128,18 @@ export const renderWeather = (data) => {
 
   weatherDisplay.appendChild(weatherCard);
 
-  weatherCard.appendChild(cityName);
+  weatherCard.appendChild(city);
   weatherCard.appendChild(iconWrapper);
   weatherCard.appendChild(temperature);
   weatherCard.appendChild(description);
 
   weatherCard.classList.add('card');
-  cityName.classList.add('city-name');
+  city.classList.add('city-name');
   iconWrapper.classList.add('icon-wrapper');
   temperature.classList.add('temperature');
   description.classList.add('description');
 
-  if (data.main.temp > 25) {
+  if (data.temperatureC > 25) {
     temperature.classList.add('temperature-hot');
   } else {
     temperature.classList.remove('temperature-hot');
