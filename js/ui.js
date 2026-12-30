@@ -75,6 +75,14 @@ const addTornadoSVG = (wrapper) => {
   return (wrapper.innerHTML =
     '<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc. --><path fill="currentColor" d="M96 96L96 109.6C96 126.7 97.7 143.6 101 160L453.8 160C457 153.1 461.3 146.7 466.8 141.2L505.4 102.6C509.6 98.4 512 92.6 512 86.6C512 74.1 501.9 64 489.4 64L128 64C110.3 64 96 78.3 96 96zM451.7 208L115.7 208C128.1 237.7 145.9 264.8 168.4 288L508 288L460.8 225.1C456.9 219.9 453.8 214.1 451.6 208zM338.6 398.7C346.8 403.5 354.4 409.4 361.1 416L541 416C543 406.2 544 396.1 544 385.9C544 368.8 541.1 351.9 535.4 336L232 336L338.6 398.7zM390.3 464C395.6 481 396.8 499.2 393.9 517L388 552.7C386 564.9 395.4 576.1 407.8 576.1C413.1 576.1 418.2 574 422 570.2L500.2 492C508.7 483.5 516 474.2 522.1 464.1L390.3 464.1z"/></svg>');
 };
+const addDropletSVG = (wrapper) => {
+  return (wrapper.innerHTML =
+    '<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc. --><path fill="currentColor" d="M320 576C214 576 128 490 128 384C128 292.8 258.2 109.9 294.6 60.5C300.5 52.5 309.8 48 319.8 48L320.2 48C330.2 48 339.5 52.5 345.4 60.5C381.8 109.9 512 292.8 512 384C512 490 426 576 320 576zM240 376C240 362.7 229.3 352 216 352C202.7 352 192 362.7 192 376C192 451.1 252.9 512 328 512C341.3 512 352 501.3 352 488C352 474.7 341.3 464 328 464C279.4 464 240 424.6 240 376z"/></svg>');
+};
+const addMoonSVG = (wrapper) => {
+  return (wrapper.innerHTML =
+    '<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc. --><path fill="currentColor" d="M320 64C178.6 64 64 178.6 64 320C64 461.4 178.6 576 320 576C388.8 576 451.3 548.8 497.3 504.6C504.6 497.6 506.7 486.7 502.6 477.5C498.5 468.3 488.9 462.6 478.8 463.4C473.9 463.8 469 464 464 464C362.4 464 280 381.6 280 280C280 207.9 321.5 145.4 382.1 115.2C391.2 110.7 396.4 100.9 395.2 90.8C394 80.7 386.6 72.5 376.7 70.3C358.4 66.2 339.4 64 320 64z"/></svg>');
+};
 
 // DOM Rendering Function (The Painter)
 
@@ -144,4 +152,50 @@ export const renderWeather = (data) => {
   } else {
     temperature.classList.remove('temperature-hot');
   }
+
+  // mini cards
+
+  const gridWrapper = createElement('div');
+  const windSpeedCard = createElement('div');
+  const humidityCard = createElement('div');
+  const windSpeedLabel = createElement('h3');
+  const windSpeedValue = createElement('p');
+  const humidityLabel = createElement('h3');
+  const humidityValue = createElement('p');
+  const windSpeedIcon = createElement('span');
+  const humidityIcon = createElement('span');
+
+  windSpeedLabel.textContent = 'WIND SPEED';
+  windSpeedValue.textContent = `${Math.round(data.windSpeed)}${data.windSpeedUnit}`;
+
+  humidityLabel.textContent = 'HUMIDITY';
+  humidityValue.textContent = `${data.humidity}${data.humidityUnit}`;
+
+  addWindSVG(windSpeedIcon);
+  addDropletSVG(humidityIcon);
+
+  weatherDisplay.appendChild(gridWrapper);
+  weatherDisplay.appendChild(windSpeedCard);
+  weatherDisplay.appendChild(humidityCard);
+
+  gridWrapper.appendChild(windSpeedCard);
+  gridWrapper.appendChild(humidityCard);
+
+  windSpeedCard.appendChild(windSpeedLabel);
+  windSpeedCard.appendChild(windSpeedValue);
+  humidityCard.appendChild(humidityLabel);
+  humidityCard.appendChild(humidityValue);
+
+  windSpeedLabel.appendChild(windSpeedIcon);
+  humidityLabel.appendChild(humidityIcon);
+
+  gridWrapper.classList.add('grid-wrapper');
+  windSpeedCard.classList.add('card');
+  humidityCard.classList.add('card');
+  windSpeedLabel.classList.add('mini-card-label');
+  windSpeedValue.classList.add('mini-card-value');
+  humidityLabel.classList.add('mini-card-label');
+  humidityValue.classList.add('mini-card-value');
+  windSpeedIcon.classList.add('mini-card-icon');
+  humidityIcon.classList.add('mini-card-icon');
 };

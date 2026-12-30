@@ -189,7 +189,7 @@ main {
 .city-name,
 .icon-wrapper,
 .temperature {
-  margin-bottom: 1.2rem;
+  margin: 0 auto 1.5rem auto;
 }
 
 .card {
@@ -233,6 +233,29 @@ main {
 .description {
   font-size: clamp(1.1rem, 4vw, 1.3rem);
   color: #475569;
+}
+
+.grid-wrapper {
+  width: 80%;
+}
+
+.mini-card-label {
+  color: #64748b;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+.mini-card-icon > svg {
+  width: 1.5rem;
+  color: var(--primary-light);
+}
+
+.mini-card-value {
+  color: #0f172a;
+  font-size: 1.25rem;
 }
 
 /* JS TOGGLE CLASSES */
@@ -311,5 +334,11 @@ main {
   .card {
     padding: 2.5rem;
     max-width: 600px;
+  }
+
+  .grid-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    grid-gap: 6rem;
   }
 }
