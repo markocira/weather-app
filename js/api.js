@@ -35,6 +35,20 @@ export const getWeather = async (city) => {
       `https://geocoding-api.open-meteo.com/v1/search?${geocodingAPIQueryString}`
     );
 
+    if (!response.ok) {
+      throw new Error(
+        'Could not reach the weather service. Please try again.'
+      );
+    } else if (!response.ok && response.status === 429) {
+      throw new Error(
+        'Too many requests. Wait a moment and try again.'
+      );
+    } else if (!response.ok && response.status >= 500) {
+      throw new Error(
+        'Weather service is unavailable. Try again later.'
+      );
+    }
+
     const geocodingData = await response.json();
 
     if (
