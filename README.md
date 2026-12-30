@@ -7,24 +7,35 @@
 ## 📌 What this branch is
 
 - A snapshot of the Weather App before the keyless Open-Meteo refactor.
+
 - Uses OpenWeatherMap with a local API key.
+
 - Keeps the original keyed `js/api.js` implementation and the OpenWeatherMap `main`-condition icon map.
+
 - Intended for local development and as a reference for the keyed provider pattern.
 
 ## 🚫 What this branch is not
 
 - Not the public demo branch.
+
 - Not deployed to GitHub Pages.
+
 - Not safe to deploy as-is: `js/config.js` is gitignored and absent from the repository, so a deployed build would fail with a missing module error.
 
 ## ✨ Features
 
 - Search by city name.
+
 - Current temperature in °C.
+
 - Weather description and Font Awesome condition icon.
+
 - Loading state with CSS/SVG spinner.
+
 - Honest error states for 404, 401, 429, 5xx, and network failure.
+
 - Mobile-first responsive layout.
+
 - Remembers last searched city via localStorage and reloads weather on refresh.
 
 ## 🛠️ Tech stack
@@ -88,20 +99,6 @@ weather-app/
     └── icons/
 ```
 
-## 📸 Screenshots
-
-### Desktop View
-
-![Desktop weather card](screenshots/desktop.png)
-
-### Mobile View
-
-![Mobile weather card](screenshots/mobile.png)
-
-### Error State
-
-![Error state](screenshots/error-state.png)
-
 ## 🚀 Run this branch locally
 
 ### Local Setup:
@@ -130,5 +127,23 @@ This branch is not deployed to GitHub Pages because it imports a gitignored `js/
 5. Serve the folder with Live Server or any local static server. Module scripts require a server; opening `index.html` directly will not work.
 
 6. Search for a city with the search bar.
+
+## 📸 Screenshots
+
+### Desktop View
+
+![Desktop weather card](screenshots/desktop.png)
+
+### Mobile View
+
+![Mobile weather card](screenshots/mobile.png)
+
+### Error State
+
+![Error state](screenshots/error-state.png)
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE).
 
 ---
