@@ -58,10 +58,6 @@ export const getWeather = async (city) => {
         throw new Error(
           'City not found. Check the spelling and try again.'
         );
-      } else if (!response.ok && response.status === 401) {
-        throw new Error(
-          'Weather service key is not active yet. Try again later.'
-        );
       } else if (!response.ok && response.status === 429) {
         throw new Error(
           'Too many requests. Wait a moment and try again.'
