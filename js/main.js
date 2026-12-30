@@ -73,8 +73,7 @@ weatherForm.addEventListener('submit', async (e) => {
 if (localStorage.userInput) {
   const userInput = localStorage.getItem('userInput');
 
-  if (userInput.trim() === '') {
-  } else {
+  if (userInput.trim() !== '') {
     try {
       clearWeatherDisplay();
 
