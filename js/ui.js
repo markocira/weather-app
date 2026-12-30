@@ -175,8 +175,6 @@ export const renderWeather = (data) => {
   addDropletSVG(humidityIcon);
 
   weatherDisplay.appendChild(gridWrapper);
-  weatherDisplay.appendChild(windSpeedCard);
-  weatherDisplay.appendChild(humidityCard);
 
   gridWrapper.appendChild(windSpeedCard);
   gridWrapper.appendChild(humidityCard);
